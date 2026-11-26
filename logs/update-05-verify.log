@@ -1,0 +1,44 @@
+﻿--------------------------------------------------------------------------------
+|                               DescribeInstances                              |
++----------------------+-----------+----------+----------------+---------------+
+|  i-062e42c9cee0105aa |  t3.micro |  running |  13.201.41.247 |  ap-south-1a  |
++----------------------+-----------+----------+----------------+---------------+
+----------------------------------------------------------------------
+|                           DescribeVolumes                          |
++------------------------+----+------+-------+------------+----------+
+|  vol-0c349cf9f8b20c513 |  8 |  gp3 |  True |  /dev/xvda |  in-use  |
+|  vol-08fe75edd1c176c4b |  1 |  gp3 |  True |  /dev/sdf  |  in-use  |
++------------------------+----+------+-------+------------+----------+
+{
+    "Status": "Enabled"
+}
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": false,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+2026-11-26 12:08:38         45 welcome.txt
+<h1>Hello from the Terraform web server</h1>
+<p>Project: terraform-vpc (dev)</p>
+<p>Instance: i-062e42c9cee0105aa</p>
+<p>Availability Zone: ap-south-1a</p>

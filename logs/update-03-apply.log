@@ -1,0 +1,52 @@
+﻿aws_s3_bucket.app: Creating...
+aws_security_group.web: Modifying... [id=sg-05a4f1e60cef50edc]
+aws_security_group.web: Modifications complete after 3s [id=sg-05a4f1e60cef50edc]
+aws_instance.web: Creating...
+aws_s3_bucket.app: Creation complete after 7s [id=terraform-vpc-dev-20261126063826357600000001]
+aws_s3_bucket_public_access_block.app: Creating...
+aws_s3_bucket_server_side_encryption_configuration.app: Creating...
+aws_s3_bucket_versioning.app: Creating...
+aws_s3_bucket_public_access_block.app: Creation complete after 1s [id=terraform-vpc-dev-20261126063826357600000001]
+aws_s3_bucket_server_side_encryption_configuration.app: Creation complete after 1s [id=terraform-vpc-dev-20261126063826357600000001]
+aws_s3_bucket_versioning.app: Creation complete after 3s [id=terraform-vpc-dev-20261126063826357600000001]
+aws_s3_object.welcome: Creating...
+aws_s3_object.welcome: Creation complete after 1s [id=welcome.txt]
+aws_instance.web: Still creating... [00m10s elapsed]
+aws_instance.web: Creation complete after 13s [id=i-062e42c9cee0105aa]
+aws_ebs_volume.data: Creating...
+aws_ebs_volume.data: Still creating... [00m10s elapsed]
+aws_ebs_volume.data: Creation complete after 11s [id=vol-08fe75edd1c176c4b]
+aws_volume_attachment.data: Creating...
+aws_volume_attachment.data: Still creating... [00m10s elapsed]
+aws_volume_attachment.data: Still creating... [00m20s elapsed]
+aws_volume_attachment.data: Creation complete after 21s [id=vai-935821597]
+
+Apply complete! Resources: 8 added, 1 changed, 0 destroyed.
+
+Outputs:
+
+availability_zones = [
+  "ap-south-1a",
+  "ap-south-1b",
+]
+data_volume_id = "vol-08fe75edd1c176c4b"
+internet_gateway_id = "igw-080afcb53e3bbd638"
+private_route_table_id = "rtb-0cefa1479cc2375cc"
+private_subnet_ids = [
+  "subnet-0806949da26b2f8f5",
+  "subnet-01f13efebeea1d129",
+]
+public_route_table_id = "rtb-0caa5fc0d4f4ead0a"
+public_subnet_ids = [
+  "subnet-0faea0e7e9d508597",
+  "subnet-050b2bef974a8787f",
+]
+s3_bucket_arn = "arn:aws:s3:::terraform-vpc-dev-20261126063826357600000001"
+s3_bucket_name = "terraform-vpc-dev-20261126063826357600000001"
+vpc_cidr = "10.0.0.0/16"
+vpc_id = "vpc-06ed696f32f547e10"
+web_ami_id = "ami-0593d733c2fc5bd2e"
+web_instance_id = "i-062e42c9cee0105aa"
+web_public_ip = "13.201.41.247"
+web_security_group_id = "sg-05a4f1e60cef50edc"
+web_url = "http://13.201.41.247"

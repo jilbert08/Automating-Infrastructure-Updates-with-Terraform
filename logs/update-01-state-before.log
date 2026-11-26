@@ -1,0 +1,408 @@
+﻿=== terraform state list (before change) ===
+data.aws_availability_zones.available
+aws_internet_gateway.main
+aws_route_table.private
+aws_route_table.public
+aws_route_table_association.private[0]
+aws_route_table_association.private[1]
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_security_group.web
+aws_subnet.private[0]
+aws_subnet.private[1]
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_vpc.main
+=== terraform show (before change) ===
+# data.aws_availability_zones.available:
+data "aws_availability_zones" "available" {
+    group_names = [
+        "ap-south-1-zg-1",
+    ]
+    id          = "ap-south-1"
+    names       = [
+        "ap-south-1a",
+        "ap-south-1b",
+        "ap-south-1c",
+    ]
+    state       = "available"
+    zone_ids    = [
+        "aps1-az1",
+        "aps1-az3",
+        "aps1-az2",
+    ]
+}
+
+# aws_internet_gateway.main:
+resource "aws_internet_gateway" "main" {
+    arn      = "arn:aws:ec2:ap-south-1:590157535266:internet-gateway/igw-080afcb53e3bbd638"
+    id       = "igw-080afcb53e3bbd638"
+    owner_id = "590157535266"
+    tags     = {
+        "Name" = "terraform-vpc-dev-igw"
+    }
+    tags_all = {
+        "Environment" = "dev"
+        "ManagedBy"   = "Terraform"
+        "Name"        = "terraform-vpc-dev-igw"
+        "Project"     = "terraform-vpc"
+    }
+    vpc_id   = "vpc-06ed696f32f547e10"
+}
+
+# aws_route_table.private:
+resource "aws_route_table" "private" {
+    arn              = "arn:aws:ec2:ap-south-1:590157535266:route-table/rtb-0cefa1479cc2375cc"
+    id               = "rtb-0cefa1479cc2375cc"
+    owner_id         = "590157535266"
+    propagating_vgws = []
+    route            = []
+    tags             = {
+        "Name" = "terraform-vpc-dev-private-rt"
+    }
+    tags_all         = {
+        "Environment" = "dev"
+        "ManagedBy"   = "Terraform"
+        "Name"        = "terraform-vpc-dev-private-rt"
+        "Project"     = "terraform-vpc"
+    }
+    vpc_id           = "vpc-06ed696f32f547e10"
+}
+
+# aws_route_table.public:
+resource "aws_route_table" "public" {
+    arn              = "arn:aws:ec2:ap-south-1:590157535266:route-table/rtb-0caa5fc0d4f4ead0a"
+    id               = "rtb-0caa5fc0d4f4ead0a"
+    owner_id         = "590157535266"
+    propagating_vgws = []
+    route            = [
+        {
+            carrier_gateway_id         = null
+            cidr_block                 = "0.0.0.0/0"
+            core_network_arn           = null
+            destination_prefix_list_id = null
+            egress_only_gateway_id     = null
+            gateway_id                 = "igw-080afcb53e3bbd638"
+            ipv6_cidr_block            = null
+            local_gateway_id           = null
+            nat_gateway_id             = null
+            network_interface_id       = null
+            transit_gateway_id         = null
+            vpc_endpoint_id            = null
+            vpc_peering_connection_id  = null
+        },
+    ]
+    tags             = {
+        "Name" = "terraform-vpc-dev-public-rt"
+    }
+    tags_all         = {
+        "Environment" = "dev"
+        "ManagedBy"   = "Terraform"
+        "Name"        = "terraform-vpc-dev-public-rt"
+        "Project"     = "terraform-vpc"
+    }
+    vpc_id           = "vpc-06ed696f32f547e10"
+}
+
+# aws_route_table_association.private[0]:
+resource "aws_route_table_association" "private" {
+    gateway_id     = null
+    id             = "rtbassoc-0b4c356c7dbb6b865"
+    route_table_id = "rtb-0cefa1479cc2375cc"
+    subnet_id      = "subnet-0806949da26b2f8f5"
+}
+
+# aws_route_table_association.private[1]:
+resource "aws_route_table_association" "private" {
+    gateway_id     = null
+    id             = "rtbassoc-0ca862307c30a0999"
+    route_table_id = "rtb-0cefa1479cc2375cc"
+    subnet_id      = "subnet-01f13efebeea1d129"
+}
+
+# aws_route_table_association.public[0]:
+resource "aws_route_table_association" "public" {
+    gateway_id     = null
+    id             = "rtbassoc-0ba635fd075bed1dd"
+    route_table_id = "rtb-0caa5fc0d4f4ead0a"
+    subnet_id      = "subnet-0faea0e7e9d508597"
+}
+
+# aws_route_table_association.public[1]:
+resource "aws_route_table_association" "public" {
+    gateway_id     = null
+    id             = "rtbassoc-00885e879e8fe1b8e"
+    route_table_id = "rtb-0caa5fc0d4f4ead0a"
+    subnet_id      = "subnet-050b2bef974a8787f"
+}
+
+# aws_security_group.web:
+resource "aws_security_group" "web" {
+    arn                    = "arn:aws:ec2:ap-south-1:590157535266:security-group/sg-05a4f1e60cef50edc"
+    description            = "Allow HTTP and HTTPS from anywhere, SSH from a chosen IP range"
+    egress                 = [
+        {
+            cidr_blocks      = [
+                "0.0.0.0/0",
+            ]
+            description      = "All outbound traffic"
+            from_port        = 0
+            ipv6_cidr_blocks = []
+            prefix_list_ids  = []
+            protocol         = "-1"
+            security_groups  = []
+            self             = false
+            to_port          = 0
+        },
+    ]
+    id                     = "sg-05a4f1e60cef50edc"
+    ingress                = [
+        {
+            cidr_blocks      = [
+                "0.0.0.0/0",
+            ]
+            description      = "HTTP"
+            from_port        = 80
+            ipv6_cidr_blocks = []
+            prefix_list_ids  = []
+            protocol         = "tcp"
+            security_groups  = []
+            self             = false
+            to_port          = 80
+        },
+        {
+            cidr_blocks      = [
+                "0.0.0.0/0",
+            ]
+            description      = "HTTPS"
+            from_port        = 443
+            ipv6_cidr_blocks = []
+            prefix_list_ids  = []
+            protocol         = "tcp"
+            security_groups  = []
+            self             = false
+            to_port          = 443
+        },
+        {
+            cidr_blocks      = [
+                "0.0.0.0/0",
+            ]
+            description      = "SSH"
+            from_port        = 22
+            ipv6_cidr_blocks = []
+            prefix_list_ids  = []
+            protocol         = "tcp"
+            security_groups  = []
+            self             = false
+            to_port          = 22
+        },
+    ]
+    name                   = "terraform-vpc-dev-web-sg"
+    name_prefix            = null
+    owner_id               = "590157535266"
+    revoke_rules_on_delete = false
+    tags                   = {
+        "Name" = "terraform-vpc-dev-web-sg"
+    }
+    tags_all               = {
+        "Environment" = "dev"
+        "ManagedBy"   = "Terraform"
+        "Name"        = "terraform-vpc-dev-web-sg"
+        "Project"     = "terraform-vpc"
+    }
+    vpc_id                 = "vpc-06ed696f32f547e10"
+}
+
+# aws_subnet.private[0]:
+resource "aws_subnet" "private" {
+    arn                                            = "arn:aws:ec2:ap-south-1:590157535266:subnet/subnet-0806949da26b2f8f5"
+    assign_ipv6_address_on_creation                = false
+    availability_zone                              = "ap-south-1a"
+    availability_zone_id                           = "aps1-az1"
+    cidr_block                                     = "10.0.11.0/24"
+    customer_owned_ipv4_pool                       = null
+    enable_dns64                                   = false
+    enable_lni_at_device_index                     = 0
+    enable_resource_name_dns_a_record_on_launch    = false
+    enable_resource_name_dns_aaaa_record_on_launch = false
+    id                                             = "subnet-0806949da26b2f8f5"
+    ipv6_cidr_block                                = null
+    ipv6_cidr_block_association_id                 = null
+    ipv6_native                                    = false
+    map_customer_owned_ip_on_launch                = false
+    map_public_ip_on_launch                        = false
+    outpost_arn                                    = null
+    owner_id                                       = "590157535266"
+    private_dns_hostname_type_on_launch            = "ip-name"
+    tags                                           = {
+        "Name" = "terraform-vpc-dev-private-1"
+        "Tier" = "private"
+    }
+    tags_all                                       = {
+        "Environment" = "dev"
+        "ManagedBy"   = "Terraform"
+        "Name"        = "terraform-vpc-dev-private-1"
+        "Project"     = "terraform-vpc"
+        "Tier"        = "private"
+    }
+    vpc_id                                         = "vpc-06ed696f32f547e10"
+}
+
+# aws_subnet.private[1]:
+resource "aws_subnet" "private" {
+    arn                                            = "arn:aws:ec2:ap-south-1:590157535266:subnet/subnet-01f13efebeea1d129"
+    assign_ipv6_address_on_creation                = false
+    availability_zone                              = "ap-south-1b"
+    availability_zone_id                           = "aps1-az3"
+    cidr_block                                     = "10.0.12.0/24"
+    customer_owned_ipv4_pool                       = null
+    enable_dns64                                   = false
+    enable_lni_at_device_index                     = 0
+    enable_resource_name_dns_a_record_on_launch    = false
+    enable_resource_name_dns_aaaa_record_on_launch = false
+    id                                             = "subnet-01f13efebeea1d129"
+    ipv6_cidr_block                                = null
+    ipv6_cidr_block_association_id                 = null
+    ipv6_native                                    = false
+    map_customer_owned_ip_on_launch                = false
+    map_public_ip_on_launch                        = false
+    outpost_arn                                    = null
+    owner_id                                       = "590157535266"
+    private_dns_hostname_type_on_launch            = "ip-name"
+    tags                                           = {
+        "Name" = "terraform-vpc-dev-private-2"
+        "Tier" = "private"
+    }
+    tags_all                                       = {
+        "Environment" = "dev"
+        "ManagedBy"   = "Terraform"
+        "Name"        = "terraform-vpc-dev-private-2"
+        "Project"     = "terraform-vpc"
+        "Tier"        = "private"
+    }
+    vpc_id                                         = "vpc-06ed696f32f547e10"
+}
+
+# aws_subnet.public[0]:
+resource "aws_subnet" "public" {
+    arn                                            = "arn:aws:ec2:ap-south-1:590157535266:subnet/subnet-0faea0e7e9d508597"
+    assign_ipv6_address_on_creation                = false
+    availability_zone                              = "ap-south-1a"
+    availability_zone_id                           = "aps1-az1"
+    cidr_block                                     = "10.0.1.0/24"
+    customer_owned_ipv4_pool                       = null
+    enable_dns64                                   = false
+    enable_lni_at_device_index                     = 0
+    enable_resource_name_dns_a_record_on_launch    = false
+    enable_resource_name_dns_aaaa_record_on_launch = false
+    id                                             = "subnet-0faea0e7e9d508597"
+    ipv6_cidr_block                                = null
+    ipv6_cidr_block_association_id                 = null
+    ipv6_native                                    = false
+    map_customer_owned_ip_on_launch                = false
+    map_public_ip_on_launch                        = true
+    outpost_arn                                    = null
+    owner_id                                       = "590157535266"
+    private_dns_hostname_type_on_launch            = "ip-name"
+    tags                                           = {
+        "Name" = "terraform-vpc-dev-public-1"
+        "Tier" = "public"
+    }
+    tags_all                                       = {
+        "Environment" = "dev"
+        "ManagedBy"   = "Terraform"
+        "Name"        = "terraform-vpc-dev-public-1"
+        "Project"     = "terraform-vpc"
+        "Tier"        = "public"
+    }
+    vpc_id                                         = "vpc-06ed696f32f547e10"
+}
+
+# aws_subnet.public[1]:
+resource "aws_subnet" "public" {
+    arn                                            = "arn:aws:ec2:ap-south-1:590157535266:subnet/subnet-050b2bef974a8787f"
+    assign_ipv6_address_on_creation                = false
+    availability_zone                              = "ap-south-1b"
+    availability_zone_id                           = "aps1-az3"
+    cidr_block                                     = "10.0.2.0/24"
+    customer_owned_ipv4_pool                       = null
+    enable_dns64                                   = false
+    enable_lni_at_device_index                     = 0
+    enable_resource_name_dns_a_record_on_launch    = false
+    enable_resource_name_dns_aaaa_record_on_launch = false
+    id                                             = "subnet-050b2bef974a8787f"
+    ipv6_cidr_block                                = null
+    ipv6_cidr_block_association_id                 = null
+    ipv6_native                                    = false
+    map_customer_owned_ip_on_launch                = false
+    map_public_ip_on_launch                        = true
+    outpost_arn                                    = null
+    owner_id                                       = "590157535266"
+    private_dns_hostname_type_on_launch            = "ip-name"
+    tags                                           = {
+        "Name" = "terraform-vpc-dev-public-2"
+        "Tier" = "public"
+    }
+    tags_all                                       = {
+        "Environment" = "dev"
+        "ManagedBy"   = "Terraform"
+        "Name"        = "terraform-vpc-dev-public-2"
+        "Project"     = "terraform-vpc"
+        "Tier"        = "public"
+    }
+    vpc_id                                         = "vpc-06ed696f32f547e10"
+}
+
+# aws_vpc.main:
+resource "aws_vpc" "main" {
+    arn                                  = "arn:aws:ec2:ap-south-1:590157535266:vpc/vpc-06ed696f32f547e10"
+    assign_generated_ipv6_cidr_block     = false
+    cidr_block                           = "10.0.0.0/16"
+    default_network_acl_id               = "acl-0a9b2abea4e2203cb"
+    default_route_table_id               = "rtb-0c4fcb7c9a625e734"
+    default_security_group_id            = "sg-0035c8ec0433f4530"
+    dhcp_options_id                      = "dopt-0077c0a3227072de6"
+    enable_dns_hostnames                 = true
+    enable_dns_support                   = true
+    enable_network_address_usage_metrics = false
+    id                                   = "vpc-06ed696f32f547e10"
+    instance_tenancy                     = "default"
+    ipv6_association_id                  = null
+    ipv6_cidr_block                      = null
+    ipv6_cidr_block_network_border_group = null
+    ipv6_ipam_pool_id                    = null
+    ipv6_netmask_length                  = 0
+    main_route_table_id                  = "rtb-0c4fcb7c9a625e734"
+    owner_id                             = "590157535266"
+    tags                                 = {
+        "Name" = "terraform-vpc-dev-vpc"
+    }
+    tags_all                             = {
+        "Environment" = "dev"
+        "ManagedBy"   = "Terraform"
+        "Name"        = "terraform-vpc-dev-vpc"
+        "Project"     = "terraform-vpc"
+    }
+}
+
+
+Outputs:
+
+availability_zones = [
+    "ap-south-1a",
+    "ap-south-1b",
+]
+internet_gateway_id = "igw-080afcb53e3bbd638"
+private_route_table_id = "rtb-0cefa1479cc2375cc"
+private_subnet_ids = [
+    "subnet-0806949da26b2f8f5",
+    "subnet-01f13efebeea1d129",
+]
+public_route_table_id = "rtb-0caa5fc0d4f4ead0a"
+public_subnet_ids = [
+    "subnet-0faea0e7e9d508597",
+    "subnet-050b2bef974a8787f",
+]
+vpc_cidr = "10.0.0.0/16"
+vpc_id = "vpc-06ed696f32f547e10"
+web_security_group_id = "sg-05a4f1e60cef50edc"

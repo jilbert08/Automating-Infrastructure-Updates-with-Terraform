@@ -1,0 +1,24 @@
+﻿=== terraform state list (after change) ===
+data.aws_ami.al2023
+data.aws_availability_zones.available
+aws_ebs_volume.data
+aws_instance.web
+aws_internet_gateway.main
+aws_route_table.private
+aws_route_table.public
+aws_route_table_association.private[0]
+aws_route_table_association.private[1]
+aws_route_table_association.public[0]
+aws_route_table_association.public[1]
+aws_s3_bucket.app
+aws_s3_bucket_public_access_block.app
+aws_s3_bucket_server_side_encryption_configuration.app
+aws_s3_bucket_versioning.app
+aws_s3_object.welcome
+aws_security_group.web
+aws_subnet.private[0]
+aws_subnet.private[1]
+aws_subnet.public[0]
+aws_subnet.public[1]
+aws_volume_attachment.data
+aws_vpc.main
