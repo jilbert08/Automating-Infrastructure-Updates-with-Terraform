@@ -120,7 +120,8 @@ terraform destroy                        # remove everything when finished
 | 1 | EC2 instance running | ![](docs/screenshots/update-01-ec2-running.png) |
 | 2 | Web page in the browser | ![](docs/screenshots/update-02-web-page.png) |
 | 3 | EBS data volume attached | ![](docs/screenshots/update-03-ebs-volume.png) |
-| 4 | S3 bucket properties: versioning and encryption | ![](docs/screenshots/update-04-s3-properties.png) |
+| 4 | S3 bucket versioning enabled | ![](docs/screenshots/update-04-s3-versioning.png) |
+| 4b | S3 default encryption (SSE-S3) | ![](docs/screenshots/update-04-s3-encryption.png) |
 | 5 | Security group inbound rules | ![](docs/screenshots/update-05-security-group.png) |
 
 ## State Management
